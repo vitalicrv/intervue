@@ -50,6 +50,6 @@ Tests never call the Claude API.
 
 ## Notes
 
-- Model: `claude-opus-5-5` via the `anthropic` SDK's structured outputs, with server-side refusal
+- Models: `claude-opus-5-5` (analysis) and `claude-sonnet-5-5` (question generation) via the `anthropic` SDK's structured outputs, with server-side refusal
   fallbacks enabled. One call analyzes the job, one generates the quiz (about a minute).
 - Design: `docs/superpowers/specs/2026-11-30-intervue-mvp-design.md`.
