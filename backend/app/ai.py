@@ -6,8 +6,7 @@ import pydantic
 
 from app.models import Analysis, GeneratedQuestion, GeneratedQuiz, Skill
 
-ANALYZE_MODEL = "claude-opus-5-5"
-GENERATE_MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-5"
 
 
 class AIError(Exception):
@@ -56,13 +55,13 @@ def build_generate_prompt(seniority: str, plan: list[tuple[Skill, int]]) -> str:
             "Vary the sub-topics within each skill.")
 
 
-def _call(model: str, system: str, content, output_format, effort: str):
+def _call(system: str, content, output_format, effort: str):
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise AIError("ANTHROPIC_API_KEY is not set. Put it in backend/.env and restart the backend.")
     try:
         client = anthropic.Anthropic()
         with client.beta.messages.stream(
-            model=model,
+            model=MODEL,
             max_tokens=64000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
@@ -86,14 +85,14 @@ def _call(model: str, system: str, content, output_format, effort: str):
 
 
 def analyze(job_text: str, profile_text: str | None, profile_pdf_b64: str | None) -> Analysis:
-    return _call(ANALYZE_MODEL, ANALYZE_SYSTEM, build_analyze_content(job_text, profile_text, profile_pdf_b64), Analysis, "medium")
+    return _call(ANALYZE_SYSTEM, build_analyze_content(job_text, profile_text, profile_pdf_b64), Analysis, "medium")
 
 
 COUNT_TOLERANCE = 3  # ponytail: accept small miscounts rather than paying for a full regeneration
 
 
 def generate_questions(seniority: str, plan: list[tuple[Skill, int]]) -> list[GeneratedQuestion]:
-    questions = _call(GENERATE_MODEL, GENERATE_SYSTEM, build_generate_prompt(seniority, plan), GeneratedQuiz, "high").questions
+    questions = _call(GENERATE_SYSTEM, build_generate_prompt(seniority, plan), GeneratedQuiz, "high").questions
     expected = sum(n for _, n in plan)
     if not questions or abs(len(questions) - expected) > COUNT_TOLERANCE:
         raise AIError(f"Claude wrote {len(questions)} questions instead of {expected}. Please try again.")

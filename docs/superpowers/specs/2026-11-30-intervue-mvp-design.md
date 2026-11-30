@@ -144,7 +144,7 @@ A home screen listing past prep sessions (job title, company, date), and under e
 ## 8. How it's built (decided parts)
 
 - **Backend:** Python, **FastAPI**, with **Pydantic** models describing every shape (analysis, question, quiz, answer). The same Pydantic models are used as the structured-output format for Claude, so the AI must return exactly that shape.
-- **AI:** official `anthropic` Python SDK, using structured outputs (`client.messages.parse(..., output_format=<PydanticModel>)`). Models: **Claude Opus 5.5** (`claude-opus-5-5`) for the analysis, **Claude Sonnet 5.5** (`claude-sonnet-5-5`) for generating questions. Two calls: one to analyze (job + profile → skill breakdown), one to generate the quiz. The API key comes from `ANTHROPIC_API_KEY` in a backend `.env`.
+- **AI:** official `anthropic` Python SDK, using structured outputs (`client.messages.parse(..., output_format=<PydanticModel>)`). Model: **Claude Sonnet 5.5** (`claude-sonnet-5-5`) for both calls. Two calls: one to analyze (job + profile → skill breakdown), one to generate the quiz. The API key comes from `ANTHROPIC_API_KEY` in a backend `.env`.
 - **Storage:** **SQLite**, one file next to the app, through Python's built-in `sqlite3` module (3–5 tables; no ORM).
 - **Frontend:** **React + TypeScript** (Vite). Talks to the backend over a JSON API. TS types for the API can be generated from FastAPI's OpenAPI schema or written by hand (builder's call).
 - **Runs locally:** one command starts the backend, one starts the frontend.
