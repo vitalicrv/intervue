@@ -120,6 +120,8 @@ def create_session(body: CreateSessionIn, conn: Conn) -> SessionOut:
             raise HTTPException(400, "Paste your profile or upload a PDF")
         text, pdf = saved["text"], saved["pdf_b64"]
     analysis = ai.analyze(job, text, pdf)
+    seen: set[str] = set()  # Claude may repeat a skill; duplicates would make every later skills edit fail with 422
+    analysis.skills = [s for s in analysis.skills if not (s.name.casefold() in seen or seen.add(s.name.casefold()))]
     return db.get_session(conn, db.create_session(conn, job, analysis))
 
 
