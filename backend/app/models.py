@@ -67,3 +67,34 @@ class Score(BaseModel):
     correct: int
     total: int
     per_skill: list[SkillScore]
+
+
+class SessionOut(BaseModel):
+    id: int
+    title: str
+    company: str | None
+    seniority: str
+    skills: list[Skill]
+    created_at: str
+
+
+class QuizSummary(BaseModel):
+    id: int
+    retake_of: int | None
+    created_at: str
+    completed_at: str | None
+    score: Score
+
+
+class SessionSummary(SessionOut):
+    quizzes: list[QuizSummary]
+
+
+class QuizOut(BaseModel):
+    id: int
+    session_id: int
+    retake_of: int | None
+    created_at: str
+    completed_at: str | None
+    items: list[QuizItem]
+    score: Score
