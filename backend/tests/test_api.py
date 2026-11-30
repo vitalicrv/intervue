@@ -224,3 +224,11 @@ def test_list_sessions_shows_quiz_scores(client):
     s = client.get("/api/sessions").json()
     assert s[0]["quizzes"][0]["score"] == {**s[0]["quizzes"][0]["score"], "correct": 29, "total": 30}
     assert s[0]["quizzes"][0]["completed_at"] is not None
+
+
+def test_create_session_dedupes_skills_from_claude(client, monkeypatch):
+    dup = Analysis(title="T", company=None, seniority="mid",
+                   skills=[Skill(name="AWS", kind="gap"), Skill(name="aws", kind="matched"), Skill(name="Go", kind="gap")])
+    monkeypatch.setattr(ai, "analyze", lambda *a: dup)
+    r = new_session(client)
+    assert r.json()["skills"] == [{"name": "AWS", "kind": "gap"}, {"name": "Go", "kind": "gap"}]

@@ -88,5 +88,16 @@ def analyze(job_text: str, profile_text: str | None, profile_pdf_b64: str | None
     return _call(ANALYZE_SYSTEM, build_analyze_content(job_text, profile_text, profile_pdf_b64), Analysis, "medium")
 
 
+COUNT_TOLERANCE = 3  # ponytail: accept small miscounts rather than paying for a full regeneration
+
+
 def generate_questions(seniority: str, plan: list[tuple[Skill, int]]) -> list[GeneratedQuestion]:
-    return _call(GENERATE_SYSTEM, build_generate_prompt(seniority, plan), GeneratedQuiz, "high").questions
+    questions = _call(GENERATE_SYSTEM, build_generate_prompt(seniority, plan), GeneratedQuiz, "high").questions
+    expected = sum(n for _, n in plan)
+    if not questions or abs(len(questions) - expected) > COUNT_TOLERANCE:
+        raise AIError(f"Claude wrote {len(questions)} questions instead of {expected}. Please try again.")
+    by_name = {s.name.casefold(): s for s, _ in plan}
+    for q in questions:  # keep per-skill scores consistent with the plan's names and labels
+        if s := by_name.get(q.skill.strip().casefold()):
+            q.skill, q.kind = s.name, s.kind
+    return questions
