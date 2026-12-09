@@ -70,5 +70,6 @@ npm run dev --prefix frontend                     # frontend, http://localhost:5
 - Trunk-based. `main` is always deployable.
 - Work on a short-lived branch (`feat/...`, `fix/...`) and open a PR into `main`.
 - Use Conventional Commit messages (`feat(backend): ...`, `fix(frontend): ...`).
-- CI/CD is planned in issue #14: PRs run tests; merging to `main` deploys to dev; a `v*` tag
-  deploys to prod.
+- CI: PRs into `main` run three checks (`Backend tests`, `Frontend build`, `Frontend lint`) from
+  `.github/workflows/ci.yml`, and `main` requires them. Deploy (merging to `main` deploys to dev;
+  a `v*` tag deploys to prod) is still planned in issue #14.

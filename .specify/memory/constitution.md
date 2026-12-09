@@ -81,8 +81,9 @@ save.
   `fix(frontend): ...`.
 - **Merge gate.** Before merge, `uv run --directory backend pytest`,
   `npm run build --prefix frontend` and `npm run lint --prefix frontend` MUST all pass.
-- **CI/CD.** Planned in issue #14: pull requests run the tests, merging to `main` deploys to
-  dev, and a `v*` tag deploys to prod. Until it exists, the gate above is run locally.
+- **CI/CD.** Pull requests into `main` run the merge gate above automatically as three checks
+  (`.github/workflows/ci.yml`), and `main` requires them. Deploying to dev on merge and to prod
+  on a `v*` tag is still planned (issue #14, deferred until hosting exists, issue #12).
 
 ## Governance
 
@@ -98,4 +99,4 @@ and `AGENTS.md` is corrected.
 - **Compliance.** Every pull request and review MUST check the change against these principles.
   Any departure MUST be called out in the PR description with its justification.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
+**Version**: 1.0.1 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
