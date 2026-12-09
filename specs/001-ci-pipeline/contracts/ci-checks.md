@@ -93,5 +93,8 @@ Notes:
   explicit bypass option, which GitHub records. A direct push to `main` stays refused for
   everyone (Story 2, scenario 3).
 - Status check names must be copied exactly from section 2.
-- Not yet verified against the live API: apply on a test ruleset or review the result in the
-  repository settings before relying on it.
+- Applied by the owner on 2026-12-09 through the repository settings and read back from the live
+  API: the rules, the three required checks (bound to GitHub Actions) and the Admin bypass in
+  `pull_request` mode match this sketch, which confirms `actor_id: 5` is the Admin role. A PR with a
+  red check, and one with a broken workflow file, were both reported `BLOCKED`. A direct push to
+  `main` was not tried live.
