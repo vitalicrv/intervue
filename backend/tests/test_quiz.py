@@ -62,3 +62,7 @@ def test_score_excludes_flagged_and_counts_unanswered_as_wrong():
 
 def test_missed_ids_skip_flagged_correct_and_unanswered():
     assert missed_question_ids(ITEMS) == [4]
+
+
+def test_gate_proof_fails():
+    assert False, "deliberate failure to prove a red check blocks the merge"
