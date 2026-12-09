@@ -89,3 +89,5 @@ export const submitAnswer = (quizId: number, questionId: number, selected: numbe
 export const setFlag = (questionId: number, flagged: boolean) =>
   request<{ flagged: boolean }>('PUT', `/questions/${questionId}/flag`, { flagged })
 export const retake = (quizId: number) => request<QuizOut>('POST', `/quizzes/${quizId}/retake`)
+
+export const ciProof: number = "not a number"
