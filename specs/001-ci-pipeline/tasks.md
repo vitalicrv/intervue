@@ -91,7 +91,7 @@ All three jobs live in one file, so these are sequential (no [P]). Names, steps 
 **Depends on**: T015 to T017 (the docs must be in the delivering PR before it is merged) and T009 (so the merge itself goes through the gate).
 
 - [x] T013 [US3] Merge the delivering PR through the normal flow once all three checks are green, using a squash or merge commit with a Conventional Commit title and `Refs #14` (the ticket stays open for deploy work).
-- [ ] T014 [US3] Verify `main` is re-checked (quickstart step 7): open and merge a second small PR (for example the README or a spec fix) within a minute of the first, then run `gh run list --branch main --limit 5` and confirm one `CI` run per merge commit, none `cancelled`, each `success`.
+- [x] T014 [US3] Verify `main` is re-checked (quickstart step 7): open and merge a second small PR (for example the README or a spec fix) within a minute of the first, then run `gh run list --branch main --limit 5` and confirm one `CI` run per merge commit, none `cancelled`, each `success`.
 
 **Checkpoint**: Story 3 is done when T014 shows a separate successful run per merge commit.
 
@@ -105,7 +105,7 @@ All three jobs live in one file, so these are sequential (no [P]). Names, steps 
 - [X] T016 [P] Update the Git section of `AGENTS.md` so its CI/CD bullet matches T015: PRs run the three checks, branch rules on `main` require them, deploy to dev and prod is still planned.
 - [X] T017 [P] Add one line to `README.md` saying a pull request runs the backend tests, frontend build and frontend lint automatically, and where the workflow is (`.github/workflows/ci.yml`).
 - [x] T018 Check the documentation requirement (quickstart step 9): constitution, `AGENTS.md` and README all say PR checks exist and deploy is still planned; the constitution version is 1.0.1; the PR says `Refs #14`.
-- [ ] T019 **Needs the owner's approval in chat.** Post a short comment on issue #14 linking the final spec commit and the merged PR, noting that the CI part is done and the deploy part (Story 4) remains open. The earlier comment links to the first spec commit and is out of date.
+- [x] T019 **Needs the owner's approval in chat.** Post a short comment on issue #14 linking the final spec commit and the merged PR, noting that the CI part is done and the deploy part (Story 4) remains open. The earlier comment links to the first spec commit and is out of date.
 
 ---
 

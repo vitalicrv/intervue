@@ -72,4 +72,4 @@ npm run dev --prefix frontend                     # frontend, http://localhost:5
 - Use Conventional Commit messages (`feat(backend): ...`, `fix(frontend): ...`).
 - CI: PRs into `main` run three checks (`Backend tests`, `Frontend build`, `Frontend lint`) from
   `.github/workflows/ci.yml`, and `main` requires them. Deploy (merging to `main` deploys to dev;
-  a `v*` tag deploys to prod) is still planned in issue #14.
+  a `v*` tag deploys to prod) is still planned in issue #25.
