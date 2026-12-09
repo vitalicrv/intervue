@@ -36,6 +36,11 @@
 - Defaults chosen instead of clarification markers: lint is included as a third check (the
   constitution's merge gate requires it); no path-based skipping; deployment (Story 4) is
   deferred and out of scope per the user's instruction.
-- Clarified 2026-12-09: branch protection is unavailable on the private free-plan repo, so the
-  owner chose to make it public first (FR-011, FR-015). Check time limit set to 15 minutes
-  (FR-009).
+- Clarified 2026-12-09: the repo was private on a free plan, so the owner made it public. Review
+  then found `main` already has a ruleset (no required PR or checks), so FR-011 extends it. Check
+  time limit set to 15 minutes (FR-009). The old FR-015 (secrets scan before going public) was
+  dropped: the scan is done and recorded on issue #14.
+- Independent review fixes applied: no `workflow_call`; `main` runs keyed by commit so none are
+  cancelled; owner override is an explicit recorded bypass; fork and invalid-workflow edge cases
+  added; SC-005 reworded to be testable; implementation names (secret name, lock files) removed
+  from requirements.
