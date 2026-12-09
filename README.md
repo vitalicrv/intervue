@@ -48,6 +48,9 @@ npm run build --prefix frontend   # type-check
 
 Tests never call the Claude API.
 
+Every pull request into `main` runs the backend tests, frontend build and frontend lint
+automatically (`.github/workflows/ci.yml`).
+
 ## Notes
 
 - Model: `claude-sonnet-5-5` via the `anthropic` SDK's structured outputs, with server-side refusal
