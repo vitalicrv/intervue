@@ -57,9 +57,9 @@ All three jobs live in one file, so these are sequential (no [P]). Names, steps 
 - [X] T003 [US1] Add the **Frontend build** job to `.github/workflows/ci.yml`: `name: Frontend build`, `ubuntu-latest`, `timeout-minutes: 15`, steps `actions/checkout@v7`, `actions/setup-node@v7` with `node-version: 24` and npm cache using `frontend/package-lock.json`, then `npm ci --prefix frontend` and `npm run build --prefix frontend`. No `needs` on any job.
 - [X] T004 [US1] Add the **Frontend lint** job to `.github/workflows/ci.yml`: same setup as T003 with `name: Frontend lint`, then `npm ci --prefix frontend` and `npm run lint --prefix frontend`.
 - [X] T005 [US1] Check `.github/workflows/ci.yml` by eye against the contract: exactly the three job names, no `needs`, no `secrets.` (run `Select-String -Path .github\workflows\*.yml -Pattern 'secrets\.'` and expect no output, quickstart step 5), and valid YAML (an editor or `gh` will flag errors on push). Commit as `ci: add pull request checks` with `Refs #14`.
-- [ ] T006 [US1] Push `feat/ci-pipeline` and open a PR into `main` titled in Conventional Commit form (for example `ci: run tests, build and lint on every PR`) whose description says `Refs #14`, not `Closes #14`. Run `gh pr checks --watch` and confirm the three checks pass within 10 minutes (quickstart step 2). If a Linux-only failure appears (paths, line endings), fix it in the project, not in the pipeline.
-- [ ] T007 [US1] Prove each check can fail on its own (quickstart step 3): on a throwaway branch off `feat/ci-pipeline`, make one break at a time (an assertion in `backend/tests/test_quiz.py`, a type error in `frontend/src/api.ts`, a `rules-of-hooks` violation in a page under `frontend/src/pages/`), open a throwaway PR into `main` for each, and confirm only the matching check goes red while the other two still report. Close each throwaway PR and delete its branch without merging.
-- [ ] T008 [US1] Prove stale PR runs are cancelled (quickstart step 4): push two commits to an open PR within seconds and confirm the first commit's run shows `cancelled` and only the second decides the result.
+- [x] T006 [US1] Push `feat/ci-pipeline` and open a PR into `main` titled in Conventional Commit form (for example `ci: run tests, build and lint on every PR`) whose description says `Refs #14`, not `Closes #14`. Run `gh pr checks --watch` and confirm the three checks pass within 10 minutes (quickstart step 2). If a Linux-only failure appears (paths, line endings), fix it in the project, not in the pipeline.
+- [x] T007 [US1] Prove each check can fail on its own (quickstart step 3): on a throwaway branch off `feat/ci-pipeline`, make one break at a time (an assertion in `backend/tests/test_quiz.py`, a type error in `frontend/src/api.ts`, a `rules-of-hooks` violation in a page under `frontend/src/pages/`), open a throwaway PR into `main` for each, and confirm only the matching check goes red while the other two still report. Close each throwaway PR and delete its branch without merging.
+- [x] T008 [US1] Prove stale PR runs are cancelled (quickstart step 4): push two commits to an open PR within seconds and confirm the first commit's run shows `cancelled` and only the second decides the result.
 
 **Checkpoint**: Story 1 is done when T006 is green and T007 and T008 behave as described.
 
@@ -73,10 +73,10 @@ All three jobs live in one file, so these are sequential (no [P]). Names, steps 
 
 **Depends on**: T006 (the three check names must have appeared on a PR so they can be selected).
 
-- [ ] T009 [US2] **Owner action.** Extend the existing `default-branch-ruleset` (id 28648992) as in `contracts/ci-checks.md` section 3: keep `deletion` and `non_fast_forward`, add `pull_request` (0 approvals) and `required_status_checks` with `Backend tests`, `Frontend build`, `Frontend lint`, and add the Admin bypass limited to pull requests. `GET` the current ruleset first and merge into it; review the result in the repository settings, because the payload in the contract has not been run against the live API.
-- [ ] T010 [US2] Verify the ruleset (quickstart step 8): `gh api repos/vitalicrv/intervue/rulesets/28648992 --jq '[.rules[].type, .bypass_actors]'` lists `deletion`, `non_fast_forward`, `pull_request`, `required_status_checks` and the Admin bypass.
-- [ ] T011 [US2] Verify enforcement (quickstart step 8): a throwaway PR with a red check cannot be merged by the normal flow (only the explicit bypass option appears), and `git push origin main` with a direct commit is refused for the owner too. Then close the throwaway PR and delete its branch.
-- [ ] T012 [US2] Verify a broken workflow blocks the merge (quickstart step 6): on a throwaway branch put a YAML error in `.github/workflows/ci.yml`, open a PR, and confirm the required checks never report and the merge stays blocked; fix the file and confirm the checks appear. Close the throwaway PR.
+- [x] T009 [US2] **Owner action.** Extend the existing `default-branch-ruleset` (id 28648992) as in `contracts/ci-checks.md` section 3: keep `deletion` and `non_fast_forward`, add `pull_request` (0 approvals) and `required_status_checks` with `Backend tests`, `Frontend build`, `Frontend lint`, and add the Admin bypass limited to pull requests. `GET` the current ruleset first and merge into it; review the result in the repository settings, because the payload in the contract has not been run against the live API.
+- [x] T010 [US2] Verify the ruleset (quickstart step 8): `gh api repos/vitalicrv/intervue/rulesets/28648992 --jq '[.rules[].type, .bypass_actors]'` lists `deletion`, `non_fast_forward`, `pull_request`, `required_status_checks` and the Admin bypass.
+- [x] T011 [US2] Verify enforcement (quickstart step 8): a throwaway PR with a red check cannot be merged by the normal flow (only the explicit bypass option appears), and `git push origin main` with a direct commit is refused for the owner too. Then close the throwaway PR and delete its branch.
+- [x] T012 [US2] Verify a broken workflow blocks the merge (quickstart step 6): on a throwaway branch put a YAML error in `.github/workflows/ci.yml`, open a PR, and confirm the required checks never report and the merge stays blocked; fix the file and confirm the checks appear. Close the throwaway PR.
 
 **Checkpoint**: Story 2 is done when T010 to T012 behave as described.
 
@@ -90,7 +90,7 @@ All three jobs live in one file, so these are sequential (no [P]). Names, steps 
 
 **Depends on**: T015 to T017 (the docs must be in the delivering PR before it is merged) and T009 (so the merge itself goes through the gate).
 
-- [ ] T013 [US3] Merge the delivering PR through the normal flow once all three checks are green, using a squash or merge commit with a Conventional Commit title and `Refs #14` (the ticket stays open for deploy work).
+- [x] T013 [US3] Merge the delivering PR through the normal flow once all three checks are green, using a squash or merge commit with a Conventional Commit title and `Refs #14` (the ticket stays open for deploy work).
 - [ ] T014 [US3] Verify `main` is re-checked (quickstart step 7): open and merge a second small PR (for example the README or a spec fix) within a minute of the first, then run `gh run list --branch main --limit 5` and confirm one `CI` run per merge commit, none `cancelled`, each `success`.
 
 **Checkpoint**: Story 3 is done when T014 shows a separate successful run per merge commit.
@@ -104,7 +104,7 @@ All three jobs live in one file, so these are sequential (no [P]). Names, steps 
 - [X] T015 [P] Amend `.specify/memory/constitution.md`: change the "CI/CD" bullet under Development Workflow (and the "Until it exists, the gate above is run locally" sentence) to say pull request checks now run the merge gate and dev/prod deploy is still planned (issue #14, deferred until hosting, issue #12); bump the version line from 1.0.0 to 1.0.1 and set Last Amended to the date of the change; state in the PR description why (wording only), as the constitution's Governance section requires.
 - [X] T016 [P] Update the Git section of `AGENTS.md` so its CI/CD bullet matches T015: PRs run the three checks, branch rules on `main` require them, deploy to dev and prod is still planned.
 - [X] T017 [P] Add one line to `README.md` saying a pull request runs the backend tests, frontend build and frontend lint automatically, and where the workflow is (`.github/workflows/ci.yml`).
-- [ ] T018 Check the documentation requirement (quickstart step 9): constitution, `AGENTS.md` and README all say PR checks exist and deploy is still planned; the constitution version is 1.0.1; the PR says `Refs #14`.
+- [x] T018 Check the documentation requirement (quickstart step 9): constitution, `AGENTS.md` and README all say PR checks exist and deploy is still planned; the constitution version is 1.0.1; the PR says `Refs #14`.
 - [ ] T019 **Needs the owner's approval in chat.** Post a short comment on issue #14 linking the final spec commit and the merged PR, noting that the CI part is done and the deploy part (Story 4) remains open. The earlier comment links to the first spec commit and is out of date.
 
 ---
